@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Through the eyes of a honeybee</title>
+<meta name="description" content="One unbroken flight as a honeybee, from the hive to a flower and home to the dance. Switch between human eyes and bee eyes, or fly it yourself. Built in code, with no 3D models, images or audio files.">
+<link rel="stylesheet" href="css/bee.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<main id="stage">
+  <h1 class="sr">Through the eyes of a honeybee</h1>
+  <canvas id="gl" aria-label="3D flight as a honeybee: out of the hive, over a meadow, onto a flower, past a spider and home to dance"></canvas>
+  <canvas id="ink" aria-hidden="true"></canvas>
+  <p id="live" class="sr" aria-live="polite"></p>
+  <div id="top">
+    <div id="eyes" role="group" aria-label="Eyes"><button id="human" type="button" aria-pressed="true">Human eyes</button><button id="bee" type="button" aria-pressed="false">Bee eyes</button></div>
+    <button id="sharp" type="button" aria-pressed="false" hidden>Bee sharpness off</button>
+  </div>
+  <p id="hint" hidden>Point to steer. Hold to speed up. Press E to switch eyes.</p>
+  <div id="bar">
+    <button id="play" type="button" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg></button>
+    <div id="track"><input id="seek" type="range" min="0" max="62" step="0.01" value="0" aria-label="Move through the flight"><div id="marks"></div></div>
+    <button id="fly" type="button" aria-pressed="false">Fly it yourself</button>
+    <button id="sound" type="button" aria-pressed="false">Sound off</button>
+    <button id="about" type="button" aria-expanded="false" aria-controls="facts">Facts</button>
+  </div>
+  <section id="facts" hidden>
+    <button id="closeFacts" type="button">Close</button>
+    <h2>What is known, and what is modelled</h2>
+    <p><b>Bee eyes are a translation.</b> Bees see ultraviolet, blue and green. People can’t see ultraviolet, so this view moves each color along by one, the way scientists do: ultraviolet is drawn blue, blue is drawn green, and green is drawn red.</p>
+    <p><b>The target on the petals.</b> The yellow flower is a black-eyed Susan. The inner half of its petals soaks up ultraviolet and the outer half sends it back.</p>
+    <p><b>The spider.</b> An Australian crab spider hides on white daisies. To people it blends in. In ultraviolet it stands out, and honeybees are drawn to the flowers it sits on.</p>
+    <p><b>The red poppy.</b> This is the eastern Mediterranean kind, which sends back almost no ultraviolet, so a bee can’t tell its color from the leaves. The German poppies that were measured do send back ultraviolet.</p>
+    <p><b>The dance.</b> On the comb, the angle from straight up stands for the angle from the sun. One second of shaking stands for about one kilometer.</p>
+    <p><b>Modelled here.</b> The hive is lit far brighter than a real one and its combs sit further apart. The flight is slowed and shortened. The bee view keeps human sharpness until you turn on “Bee sharpness”, which is only a rough idea of theirs. Leaves are drawn close to grey, because a bee’s color vision treats them as the background. How strongly each other flower returns ultraviolet is a guess. All the sound is worked out in code.</p>
+    <p>Sources are in the README.</p>
+  </section>
+  <div id="note">Growing the meadow…</div>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
